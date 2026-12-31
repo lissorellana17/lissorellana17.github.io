@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portafolio Liss Orellana</title>
+<meta name="description" content="Liss Orellana, diseñadora entre el vino y la tecnología. Galería experimental de imágenes y videos hechos con IA.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Familjen Grotesk";src:url(fonts/familjen.woff2) format("woff2");font-weight:400 700;font-display:block}
+:root{--tinta:#06070f;--crema:#f6ecd8;--suave:#bfc3d4;--linea:#2b2f45;--lado:clamp(20px,4.5vw,72px);--aire:clamp(96px,13vw,200px);--max:1440px}
+@media(min-width:1800px){:root{--max:1720px}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--tinta)}
+body{margin:0;color-scheme:dark;background:var(--tinta);color:var(--crema);font:400 18px/1.5 "Familjen Grotesk",sans-serif;overflow-x:clip}
+img,video,canvas{display:block;width:100%;height:auto}
+h1,h2,h3,p,figure,ul{margin:0;padding:0}
+h1,h2{font-weight:500;line-height:.98;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(40px,5.6vw,92px)}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--crema);outline-offset:5px}
+section,footer{position:relative}
+.lo-in{position:relative;max-width:var(--max);margin:auto;padding-inline:var(--lado)}
+.lo-luz{position:absolute;pointer-events:none;background:url(img/grano.png),var(--l) center/100% 100% no-repeat;background-blend-mode:soft-light;-webkit-mask:linear-gradient(90deg,var(--m1,#0000),#000 30% 70%,var(--m2,#000)),linear-gradient(#0000,#000 18% 82%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,var(--m1,#0000),#000 30% 70%,var(--m2,#000)),linear-gradient(#0000,#000 18% 82%,#0000);mask-composite:intersect}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.lo-hero{--orilla:calc(max(0px,(100% - var(--max))/2) + var(--lado));position:relative;min-height:min(100svh,1080px,88vw);display:flex;flex-direction:column;padding:28px var(--orilla) clamp(40px,7vh,80px);isolation:isolate}
+.lo-fondo{position:absolute;z-index:-1;inset:0 0 auto 22%;height:45%;background:url(img/luz-portada.webp) center/100% 100%}
+.lo-fondo canvas{height:100%}
+.lo-fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--tinta) 4%,#06070f00 58%),linear-gradient(0deg,var(--tinta) 1%,#06070f00 52%)}
+.lo-nav{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;font-size:17px;margin-bottom:clamp(40px,8vh,96px)}
+.lo-nav b{font-weight:600;margin-right:16px}
+.lo-nav a{text-decoration:none;padding:10px 0}.lo-nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.lo-pres{margin-top:auto;display:grid;grid-template-columns:clamp(190px,27vw,480px) minmax(0,1fr);gap:clamp(28px,4.5vw,80px);align-items:stretch}
+.lo-yo{height:0;min-height:100%;object-fit:cover;object-position:50% 20%}
+.lo-hero h1{font-size:clamp(40px,5.7vw,112px);max-width:8.2em}
+.lo-bio{margin-top:clamp(24px,4vh,40px);max-width:33em;font-size:clamp(18px,1.4vw,24px);text-wrap:pretty}
+.lo-bio p+p{margin-top:14px}
+@media(max-width:900px){.lo-fondo{height:40%}}
+@media(max-height:600px){.lo-fondo{height:27%}}
+@media(max-width:640px){.lo-hero{min-height:0;padding-top:16px;padding-bottom:24px}.lo-nav{gap:0 20px;margin-bottom:28px}.lo-nav b{width:100%}
+.lo-pres{display:block;margin-top:0}.lo-yo{width:140px;height:auto;min-height:0;margin-bottom:28px}
+.lo-fondo{inset:84px 0 auto 30%;height:236px}.lo-fondo::after{background:linear-gradient(90deg,var(--tinta) 4%,#06070f00 60%),linear-gradient(180deg,var(--tinta),#06070f00 26%,#06070f00 68%,var(--tinta))}}
+</style>
+<header class="lo-hero">
+  <div class="lo-fondo"><canvas id="luz" aria-hidden="true"></canvas></div>
+  <nav class="lo-nav" aria-label="Secciones"><b>Liss Orellana</b><a href="#experiencia">Experiencia</a><a href="#casos">Casos de IA</a><a href="#contacto">Contacto</a></nav>
+  <div class="lo-pres">
+    <img class="lo-yo" src="img/retrato.webp" width="720" height="900" alt="Retrato en blanco y negro de Liss Orellana">
+    <div><h1>Soy Liss Orellana, diseñadora entre el vino y la tecnología</h1>
+    <div class="lo-bio">
+      <p>Estudié en la Universidad de Talca y llevo 10 años diseñando, desde etiquetas, packaging y campañas de vino hasta una plataforma digital para el sector salud.</p>
+      <p>Hace 4 años estudio la generación de imágenes con IA, por mi cuenta y en cursos. Pruebo distintos motores hasta llegar al resultado que busco.</p>
+    </div></div>
+  </div>
+</header>
+
+<style>
+.lo-exp{padding-block:clamp(56px,7vw,104px) 0}
+.lo-exp .lo-in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px clamp(40px,7vw,120px)}
+.lo-exp h2{font-size:24px;letter-spacing:-.01em;font-weight:600;line-height:1.2;margin-bottom:20px}
+.lo-exp ul{list-style:none}
+.lo-exp li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 24px;padding:16px 0;border-top:1px solid var(--linea)}
+.lo-exp li b{font-weight:600}.lo-exp li span{grid-column:1;color:var(--suave);font-size:17px}
+.lo-exp time{grid-area:1/2;color:var(--suave);font-size:17px;font-variant-numeric:tabular-nums}
+@media(max-width:800px){.lo-exp .lo-in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="lo-exp" id="experiencia">
+  <div class="lo-in">
+    <div><h2>Experiencia</h2><ul>
+      <li><b>rFlex</b><time>2026 a hoy</time><span>Product Designer, antes marca y experiencia</span></li>
+      <li><b>AIEP</b><time>2026</time><span>Docente de branding y diseño de información</span></li>
+      <li><b>Blackman</b><time>2025 a 2026</time><span>Diseñadora líder de inteligencia artificial</span></li>
+      <li><b>VSPT Wine Group</b><time>2021 a 2025</time><span>Diseñadora de marca, de junior a senior</span></li>
+      <li><b>Socks Lab</b><time>2017 a 2019</time><span>Diseñadora de marca e ilustradora</span></li></ul></div>
+    <div><h2>Formación</h2><ul>
+      <li><b>Creación de Contenido con IA</b><time>2026</time><span>Coderhouse</span></li>
+      <li><b>Diseño Generativo Creativo con IA</b><time>2025</time><span>Universidad Adolfo Ibáñez</span></li>
+      <li><b>Pasantía en Diseño Industrial</b><time>2015</time><span>Universitat de Girona, España</span></li>
+      <li><b>Diseño de Productos</b><time>2013 a 2017</time><span>Universidad de Talca</span></li></ul></div>
+  </div>
+</section>
+
+<style>
+.lo-casos{padding-block:var(--aire) 0}
+.lo-casos h2{font-size:clamp(56px,10vw,168px)}
+.lo-casos p{margin-top:32px;max-width:31em;font-size:clamp(20px,1.8vw,27px);line-height:1.4}
+.lo-sala{padding-top:var(--aire)}
+.lo-muro{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px clamp(32px,6vw,96px);align-items:end;margin-bottom:clamp(48px,6vw,96px)}
+.lo-muro p{max-width:38ch}
+.lo-obra button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.lo-obra figcaption{margin-top:14px;font-size:16px;line-height:1.35;color:var(--suave)}
+.lo-obra b{display:block;font-size:18px;font-weight:600;color:var(--crema)}
+.lo-fila{display:grid;align-items:end;gap:clamp(24px,4.5vw,72px)}
+.lo-fila+.lo-fila{margin-top:clamp(56px,8vw,128px)}
+.f1{grid-template-columns:minmax(0,56fr) minmax(0,34fr);justify-content:space-between}
+.f2{grid-template-columns:minmax(0,30fr) minmax(0,30fr) minmax(0,29fr);align-items:start}
+.f2 .o-bandeja{margin-top:clamp(0px,7vw,110px)}
+.f3{grid-template-columns:750fr 562.5fr 562.5fr}
+.f4{grid-template-columns:1595fr 565fr}
+.f5{grid-template-columns:minmax(0,1fr) 3vw minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,1.2vw,18px)}
+.par{display:contents}.o-pausa{grid-column:3}
+#marques .lo-luz{--l:url(img/luz-calida.webp);right:0;top:14%;width:62%;height:46%}
+.l65{--l:url(img/luz-roja.webp);right:0;left:22%;top:22%;height:74%}
+.ltu{--l:url(img/luz-fria.webp);right:0;top:12%;width:76%;height:46%}
+@media(max-width:640px){.lo-muro{grid-template-columns:minmax(0,1fr)}.lo-fila{gap:48px 14px}.f1,.f3,.f4,.f5{grid-template-columns:minmax(0,1fr)}.f2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.o-chardonnay{grid-column:1/-1}.f1 .o-collar{width:74%;justify-self:end}.o-botella{width:74%}.o-nota{width:62%;justify-self:end}.o-risa{width:74%}.f5{gap:48px 14px}.par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.o-pausa{grid-column:auto}
+#marques .lo-luz{top:16%;height:22%;width:100%}.l65{left:0;top:46%;height:30%}.ltu{width:100%;top:14%;height:20%}}
+</style>
+<section class="lo-casos" id="casos"><div class="lo-in">
+  <h2>Casos de IA</h2>
+  <p>Este portafolio es experimental. Aquí pruebo motores, estilos e ideas para ver hasta dónde puede llegar una imagen.</p>
+</div></section>
+
+<section class="lo-sala" id="marques"><div class="lo-luz"></div><div class="lo-in">
+  <div class="lo-muro"><h2>Marques de Casa Concha</h2><p>Juegos editoriales que experimentan con la creatividad y la diversión de la marca, sin perder la elegancia que la caracteriza.</p></div>
+  <div class="lo-fila f1"><figure class="lo-obra o-espejo"><button aria-label="Ampliar El espejo: Mujer de satín burdeo con un espejo frente a la cara; dentro se ve una botella de vino"><img src="img/espejo.webp" width="1400" height="1871" loading="lazy" alt="Mujer de satín burdeo con un espejo frente a la cara; dentro se ve una botella de vino"></button><figcaption><b>El espejo</b>Imagen</figcaption></figure><figure class="lo-obra o-collar"><button aria-label="Ampliar El collar: Dos manos con guantes de satín le ponen un collar a la botella"><img src="img/collar.webp" width="1200" height="1604" loading="lazy" alt="Dos manos con guantes de satín le ponen un collar a la botella"></button><figcaption><b>El collar</b>Imagen</figcaption></figure></div>
+  <div class="lo-fila f2"><figure class="lo-obra o-mesa"><button aria-label="Ampliar Bajo la mesa: La botella bajo una mesa, entre los pies de los invitados"><img src="img/mesa.webp" width="900" height="1203" loading="lazy" alt="La botella bajo una mesa, entre los pies de los invitados"></button><figcaption><b>Bajo la mesa</b>Imagen</figcaption></figure><figure class="lo-obra o-bandeja"><button aria-label="Ampliar La bandeja: Un botones sostiene la botella en una bandeja y esta le tapa la cara"><img src="img/bandeja.webp" width="900" height="1203" loading="lazy" alt="Un botones sostiene la botella en una bandeja y esta le tapa la cara"></button><figcaption><b>La bandeja</b>Imagen</figcaption></figure><figure class="lo-obra o-chardonnay"><button aria-label="Ampliar Chardonnay en el jardín: Botella de chardonnay en una mesa de jardín"><video src="video/chardonnay.mp4" poster="img/chardonnay-poster.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></button><figcaption><b>Chardonnay en el jardín</b>Video</figcaption></figure></div>
+</div></section>
+
+<section class="lo-sala" id="vino-1865"><div class="lo-luz l65"></div><div class="lo-in">
+  <div class="lo-muro"><h2>1865, Año del Caballo</h2><p>Solo existía la foto de la botella. A partir de ella armé un contexto y dos animaciones para presentar el vino.</p></div>
+  <div class="lo-fila f3"><figure class="lo-obra o-botella"><button aria-label="Ampliar La botella: Botella de 1865 Cabernet Sauvignon sobre fondo blanco"><img src="img/1865-botella.webp" width="1200" height="1600" loading="lazy" alt="Botella de 1865 Cabernet Sauvignon sobre fondo blanco"></button><figcaption><b>La botella</b>Foto de producto, el punto de partida</figcaption></figure><figure class="lo-obra o-escena"><button aria-label="Ampliar La escena: La botella de 1865 en una mesa con velas y flores"><video src="video/1865-escena.mp4" poster="img/1865-escena.webp" width="720" height="1280" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></button><figcaption><b>La escena</b>Video</figcaption></figure><figure class="lo-obra o-caballo"><button aria-label="Ampliar El caballo: El caballo de la etiqueta galopa entre nubes doradas"><video src="video/1865-caballo.mp4" poster="img/1865-caballo-poster.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></button><figcaption><b>El caballo</b>Video</figcaption></figure></div>
+</div></section>
+
+<section class="lo-sala" id="turno"><div class="lo-luz ltu"></div><div class="lo-in">
+  <div class="lo-muro"><h2>Un turno, sin pose</h2><p>Fuera del vino, una serie sobre lo cotidiano: personas creíbles en los momentos chicos de un turno de enfermería.</p></div>
+  <div class="lo-fila f4"><figure class="lo-obra o-equipo"><button aria-label="Ampliar El equipo: Equipo de enfermería conversando al caminar"><img src="img/equipo.webp" width="1536" height="963" loading="lazy" alt="Equipo de enfermería conversando al caminar"></button><figcaption><b>El equipo</b>Imagen</figcaption></figure><figure class="lo-obra o-nota"><button aria-label="Ampliar La anotación: Manos escribiendo en una tabla, con un estetoscopio en primer plano"><img src="img/detalle.webp" width="800" height="1417" loading="lazy" alt="Manos escribiendo en una tabla, con un estetoscopio en primer plano"></button><figcaption><b>La anotación</b>Imagen</figcaption></figure></div>
+  <div class="lo-fila f5"><figure class="lo-obra o-risa"><button aria-label="Ampliar La risa: Dos enfermeros se ríen en un pasillo con luces de Navidad"><img src="img/risa.webp" width="800" height="1422" loading="lazy" alt="Dos enfermeros se ríen en un pasillo con luces de Navidad"></button><figcaption><b>La risa</b>Imagen</figcaption></figure><div class="par"><figure class="lo-obra o-pausa"><button aria-label="Ampliar La pausa: Enfermera sentada en una sala de descanso, pensativa"><img src="img/pausa.webp" width="800" height="1422" loading="lazy" alt="Enfermera sentada en una sala de descanso, pensativa"></button><figcaption><b>La pausa</b>Imagen</figcaption></figure><figure class="lo-obra o-mensaje"><button aria-label="Ampliar El mensaje: La misma enfermera lee un mensaje"><video src="video/mensaje.mp4" poster="img/mensaje-poster.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></button><figcaption><b>El mensaje</b>Video</figcaption></figure></div></div>
+</div></section>
+
+<style>
+.lo-fin{margin-top:var(--aire);padding-block:var(--aire) 40px;overflow:hidden}
+.lo-fin>.lo-luz{--l:url(img/luz-cierre.webp);inset:0 0 0 38%}
+.lo-fin h2{font-size:clamp(56px,10vw,168px)}
+.lo-links{display:grid;justify-items:start;gap:8px;margin-top:40px;font-size:clamp(20px,2vw,30px);font-weight:500}
+.lo-links a{text-decoration-thickness:1.5px;text-underline-offset:7px;padding:6px 0;overflow-wrap:anywhere}
+.lo-pie{margin-top:clamp(72px,9vw,140px);font-size:16px;max-width:40ch;color:var(--suave)}
+@media(max-width:640px){.lo-fin{padding-bottom:300px}.lo-fin>.lo-luz{inset:auto 0 0;height:320px}}
+</style>
+<footer class="lo-fin" id="contacto"><div class="lo-luz"></div><div class="lo-in">
+  <h2>Conversemos</h2>
+  <div class="lo-links"><a href="mailto:lissetteorellana17@gmail.com">lissetteorellana17@gmail.com</a><a href="https://www.behance.net/lissetteor055b">Behance</a></div>
+  <p class="lo-pie">Las personas de estas imágenes fueron generadas con IA y no existen. Las marcas pertenecen a sus dueños.</p>
+</div></footer>
+
+<style>
+.lo-visor{border:0;padding:0;background:var(--tinta);color:var(--crema);width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;overflow:hidden}
+.lo-visor[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.lo-visor::backdrop{background:var(--tinta)}
+#marco{display:grid;place-items:center;padding:24px 20px 0}
+#marco>*{width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 130px)}
+.lo-barra{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding:18px var(--lado) 22px}
+.lo-barra p{margin-right:auto;color:var(--suave);font-size:16px;line-height:1.35}.lo-barra p b{display:block;color:var(--crema);font-size:18px;font-weight:600}
+.lo-barra button{min-height:44px;padding:0 4px;background:none;border:0;font-weight:600;text-decoration:underline;text-underline-offset:6px}
+@media(max-width:640px){.lo-barra p{width:100%}#marco>*{max-height:calc(100dvh - 190px)}}
+</style>
+<dialog class="lo-visor" id="visor" aria-label="Obra ampliada"><div id="marco"></div><div class="lo-barra"><p id="ficha"></p><button id="ant">Anterior</button><button id="sig">Siguiente</button><button id="cer">Cerrar</button></div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const quietud=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Los videos se mueven solos cuando están a la vista, sin sonido
+const vids=$$('.lo-obra video'),V=$('#visor');
+const ojo=new IntersectionObserver(l=>l.forEach(e=>{e.target.ver=e.isIntersecting;if(e.isIntersecting&&!quietud&&!V.open)e.target.play().catch(()=>{});else e.target.pause()}),{threshold:.35});
+vids.forEach(v=>ojo.observe(v));
+// Visor: recorre todas las obras; aquí los videos sí tienen sonido
+const obras=$$('.lo-obra');let n=0;
+const abre=i=>{n=(i+obras.length)%obras.length;const o=obras[n],m=o.querySelector('img,video').cloneNode();m.removeAttribute('loading');m.removeAttribute('aria-hidden');m.removeAttribute('tabindex');
+ if(m.tagName==='VIDEO'){m.controls=true;m.muted=false;m.preload='auto'}
+ $('#marco').replaceChildren(m);$('#ficha').innerHTML=o.querySelector('figcaption').innerHTML;
+ if(!V.open)V.showModal();vids.forEach(v=>v.pause());if(m.play)m.play().catch(()=>{})};
+obras.forEach((o,i)=>o.querySelector('button').onclick=()=>abre(i));
+$('#ant').onclick=()=>abre(n-1);$('#sig').onclick=()=>abre(n+1);$('#cer').onclick=()=>V.close();
+V.onkeydown=e=>{if(e.target.tagName==='VIDEO')return;if(e.key==='ArrowRight')abre(n+1);if(e.key==='ArrowLeft')abre(n-1)};
+V.onclose=()=>{$('#marco').replaceChildren();if(!quietud)vids.forEach(v=>v.ver&&v.play().catch(()=>{}))};
+// Luz viva de la portada
+const c=$('#luz'),gl=c.getContext('webgl',{alpha:false,antialias:false});
+if(gl){
+const fs=`precision highp float;uniform vec2 r,m;uniform float t;
+vec3 R(float x){vec3 a=vec3(.024,.027,.059),b=vec3(.03,.07,.52),c=vec3(.04,.46,.78),d=vec3(.50,.76,.80),e=vec3(.96,.88,.72),f=vec3(.98,.65,.14),g=vec3(.88,.27,.05),h=vec3(.16,.04,.05);
+a=mix(a,b,smoothstep(.04,.2,x));a=mix(a,c,smoothstep(.17,.36,x));a=mix(a,d,smoothstep(.33,.48,x));a=mix(a,e,smoothstep(.45,.6,x));a=mix(a,f,smoothstep(.6,.76,x));a=mix(a,g,smoothstep(.75,.88,x));return mix(a,h,smoothstep(.9,1.08,x));}
+float H(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+void main(){vec2 u=gl_FragCoord.xy/r;vec2 p=u+(m-.5)*.07;
+p+=.11*vec2(sin(p.y*4.2+t*.23),cos(p.x*3.6-t*.19));p+=.06*vec2(sin(p.y*7.+p.x*3.-t*.17),sin(p.x*6.-p.y*4.+t*.21));
+float x=p.x*.92+(p.y-.5)*.34+.16*sin(p.y*5.2+p.x*2.+t*.13)-.1;
+vec3 k=R(x);k+=(H(gl_FragCoord.xy)-.5)*.075*(.25+dot(k,vec3(.33)));gl_FragColor=vec4(k,1.);}`;
+const sh=(y,q)=>{const o=gl.createShader(y);gl.shaderSource(o,q);gl.compileShader(o);return o};
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+if(gl.getProgramParameter(pr,gl.LINK_STATUS)){
+gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'a');gl.vertexAttribPointer(gl.getAttribLocation(pr,'a'),2,gl.FLOAT,false,0,0);
+const U=n=>gl.getUniformLocation(pr,n),ur=U('r'),um=U('m'),ut=U('t'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let mx=.5,my=.5,x=.5,y=.5,vis=true,raf=0;
+const mide=()=>{c.width=Math.max(1,c.clientWidth);c.height=Math.max(1,c.clientHeight);gl.viewport(0,0,c.width,c.height);if(quieto)dibuja(9000)};
+const dibuja=n=>{x+=(mx-x)*.04;y+=(my-y)*.04;gl.uniform2f(ur,c.width,c.height);gl.uniform2f(um,x,y);gl.uniform1f(ut,n/1000);gl.drawArrays(gl.TRIANGLES,0,3)};
+const paso=n=>{raf=0;dibuja(n);if(vis)raf=requestAnimationFrame(paso)};
+const ro=new ResizeObserver(mide);ro.observe(c);
+if(!quieto){$('.lo-hero').addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=1-e.clientY/innerHeight});
+const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(paso)});io.observe(c)}
+}else c.remove()}else c.remove();
+}
+</script>
+</body>
+</html>
